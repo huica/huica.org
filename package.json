@@ -15,5 +15,8 @@
     },
     "scripts": {
         "build":                         "grunt"
+    },
+    "allowScripts": {
+        "typopro-web":                   true
     }
 }
