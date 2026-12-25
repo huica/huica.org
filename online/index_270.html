@@ -1,0 +1,101 @@
+
+<!doctype html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="initial-scale=1,user-scalable=0,maximum-scale=1,width=device-width" />
+    <meta content="IE=Edge" http-equiv="X-UA-Compatible" />
+    <meta name="format-detection" content="telephone=no"/>
+    <meta property="og:title" content="Hierarchical User Interface Component Architecture (HUICA)" />
+    <meta name="twitter:title" content="Hierarchical User Interface Component Architecture (HUICA)" />
+    <meta name="twitter:image:src" content="docs/HUICA.pdf_1_thumb.jpg" />
+    <meta name="twitter:card" content="player">
+    <meta name="twitter:player" content="">
+    <meta name="twitter:player:width" content="400">
+    <meta name="twitter:player:height" content="300">
+
+    <meta property="og:url" content="" />
+    <meta property="og:image" content="docs/HUICA.pdf_1_thumb.jpg" />    
+    <meta property="og:image:width" content="96" /> 
+    <meta property="og:image:height" content="124" /> 
+    
+    <style type="text/css" media="screen">
+        html, body	{ height:100%; }
+        body { margin:0; padding:0; overflow:auto; }
+        #flashContent { display:none; }
+    </style>
+    <link rel="stylesheet" type="text/css" href="css/flowpaper.css" />
+    
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/jquery.extensions.min.js"></script>
+    <!--[if gte IE 10 | !IE ]><!-->
+    <script type="text/javascript" src="js/three.min.js"></script>
+    <!--<![endif]-->
+    <script type="text/javascript" src="js/flowpaper.js"></script>
+    <script type="text/javascript" src="js/flowpaper_handlers.js"></script>
+    <title>Hierarchical User Interface Component Architecture (HUICA)</title>
+</head>
+<body>
+<div id="documentViewer" class="flowpaper_viewer" style="position:absolute;;width:100%;height:100%;background-color:#222222;;"><noscript><p id='section_260-269'><a href="index_260.html">&lt; Previous</a>Chapter 9: Experience260Figure 9.7: Component Tree of PSCFigure 9.6: User Interface of PSCBusiness Information Systems261and their underlying UI Components the parallel development went very smooth-ly. Also, the large Component Tree during run time caused no noticeable perfor-mance penalty for the application.9.1.4 KEZ-PSC (2014)KEZ-PSC (Kennzahlen, Planungs-Steuerungs-Cockpit) is a project management appli-cation, developed by msg systems in 2014 for an automotive OEM. Its Technology Stack, on the Front-End side, is primarily based on Twitter Bootstrap and Compo-nentJS, and on the Back-End side, it is primarily based on Java EE.The KEZ-PSC UI (see Figure 9.6 on page 260) source code consists of 160 UI Fragments, 480 UI Components and 57,900 Lines of Code. During run time the Com-ponent Tree (see Figure 9.7 on page 260) consists of between 300 and 700 instan-tiated Components.KEZ-PSC is one the largest Business Information Systems based on HUICA and so proved that HUICA scales well, both during development time and run time. However, most notably, its absolute killer feature is its built-in live printing functionality. One can choose to print a UI Di-alog, KEZ-PSC switches to a dedicated print preview screen, the user can still post-adjust the content directly on the print preview screen and ﬁnally print the content from there.The noticeable feature here is the post-adjustment functionality directly on the print preview screen! It is possible only thanks to HUICA: the print preview screen is actually based on the regular UI, just instantiated a second time into the Component Tree and switched into a slightly adjusted rendering optic with the help of dedicated print-styles. As the content on the print preview screen is actu-ally live UI Fragments as in the regular UI, the user can still adjust the entire content as usual. Currently, this killer feature has never been seen anywhere else. However, with HUICA it was achieved rather easily.9.1.5 MCT (2015)MCT is a small education support application for online running multiple ﬂavors of Multiple-Choice-Tests in parallel to on-site training, developed by msg Applied Tech-nology Research in 2015. Its Technology Stack, on the Front-End side, is primarily based on VueJS and ComponentJS, and on the Back-End side, it is primarily based on Microkernel and Node.js.The MCT UI (see Figure 9.8 on page 262) source code consists of 7 UI Frag-ments, 21 UI Components and 2,100 Lines of Code. During run time the Component Tree (see Figure 9.9 on page 262) consists of 22 instantiated Components.The lessons learned from MCT is simple: manual Data Binding is cruel, even for very small applications. The ﬁrst version of MCT used jQuery for rendering the UI HUICA allowed a print preview screen where the user can still post-adjust the content to be printed.Chapter 9: Experience262Figure 9.9: Component Tree of MCTFigure 9.8: User Interface of MCTBusiness Information Systems263Figure 9.10: User Interface of TechRADARFigure 9.11: Component Tree of TechRADARChapter 9: Experience264Fragments, and although MCT consists of just 21 UI Components, the resulting “boilerplate” code was a major maintenance problem. After a later refactoring, where jQuery and manual Data Binding were replaced with VueJS and declarative Data Binding, the code base became a lot easier to comprehend and maintain.A second lesson learned was that not every optical UI Fragment ac-tually has to be implemented with its dedicated UI Component Triad. The “questions” Component Triad of MCT actually renders an arbitrary amount of individual UI Fragments, one for each question and the cor-responding answers. This works, because there are only small structural diﬀerences between the individual MCT question types. The alternative would have been to instantiate a Component Triad for each individual UI Fragment. Both approaches are acceptable. The single Component Triad approach makes the state handling between questions simpler. The multiple Triad approach would make structurally totally diﬀerent UI Fragment renderings for each question simpler.9.1.6 TechRADAR (2016)TechRADAR is an information retrieval application for IT trends, developed by msg Applied Technology Research in 2016. Its Technology Stack, on the Front-End side, is primarily based on Twitter Bootstrap, VueJS and ComponentJS, and on the Back-End side, it is primarily based on Sharepoint.The TechRADAR UI (see Figure 9.10 on page 263) source code consists of 5 UI Fragments, 12 UI Components and 3,100 Lines of Code. During run time the Com-ponent Tree (see Figure 9.11 on page 263) consists of 17 instantiated Compo-nents.The interesting aspect experienced from the development of TechRADAR was that the entry barrier for HUICA is a lot smaller than ex-pected by HUICA experts. An average experienced Web developer was able to comprehend HUICA and the underlying Technology Stack and develop the entire application within just four weeks. So, although HUICA is com-plex, it nevertheless has a reasonable small entry barrier in practice.9.1.7 CampS (2017)CampS is a prototypical university campus management system, developed by msg Applied Technology Research in 2017. It is the reference implementation of a Business Information System from vitruv, a book project on the topic of Software Architecture.Its Technology Stack, on the Front-End side, is primarily based on ElementUI, VueJS, ComponentJS and Apollo Client, and on the Back-End side, it is primarily based on Microkernel, HAPI, GraphQL, and Node.js.Multiple strongly related UI Fragments can be rendered with dedicated UI Component Triads or with a single master UI Component Triad.HUICA is complex, but nevertheless still has a reasonable small entry barrier in practice.Business Information Systems265The CampS UI (see Figure 9.12 on page 265) source code consists of 35 UI Fragments, 130 UI Components and 7,300 Lines of Code. During run time the Com-ponent Tree (see Figure 9.13 on page 266) consists of between 150 and nearly 1000 and more instantiated Components, because the CampS UI is tab-based and instantiates mostly the entire UI multiple times per tab.There are two lessons learned from CampS: First, because of the massive re-instantiation CampS proved once again that HUICA scales very well also during run time. Second, as VueJS is used for UI View Mask rendering and GraphQL is used for communication between the Front End and the Back End, CampS is a ﬁne exam-Figure 9.12: User Interface of CampSChapter 9: Experience266ple of HUICA with two declarative Data Bindings playing together. The two Data Bindings are loosely coupled through the intermediate Presentation Model of the HUICA Model Components.Figure 9.13: Component Tree of CampSMobile Applications2679.2 Mobile ApplicationsExperience enables you to recognize a mistake when you make it again. — Franklin P. JonesEspecially in the years 2013 to 2016 the HTML5 SPA approach also for Mobile Appli-cations became rather popular. Hence, a few of them were also implemented with HUICA. The lessons learned follow in this section.9.2.1 JumbleBooth (2010)JumbleBooth is a shopping platform with an alternative User Interface for mobile devices, developed 2010 by OpenPKG GmbH. It targets the smartphone class of mo-bile devices. Its Technology Stack is primarily based on Sencha Touch, a variant of Sencha ExtJS for mobile devices, and ComponentJS.The JumbleBooth UI (see Figure 9.14 on page 267) source code consists of 5 UI Fragments, 15 UI Components and 1,400 Lines of Code. During run time, the Com-ponent Tree consists of 15 instantiated Components.Figure 9.14: User Interface of JumbleBoothChapter 9: Experience268Figure 9.15: User Interface of Architecture FundamentalsFigure 9.16: Component Tree of Architecture FundamentalsMobile Applications269JumbleBooth was the ﬁrst application based on the initial ComponentJS and hence used just a very early and weak variant of HUICA. Nevertheless, it already showed that HUICA works with both the special “programming model” of Sencha Touch (where instead of HTML/CSS/JavaScript one just writes JavaScript) and scales down even for very small User Interfaces.9.2.2 Architecture Fundamentals (2013)Architecture Fundamentals is an information retrieval application for the content of a forthcoming book on fundamental software architecture aspects, developed in 2013 by the author of this dissertation. It targets the tablet class of mobile devices. Its Technology Stack is primarily based on jQuery and ComponentJS.The Architecture Fundamentals UI (see Figure 9.15 on page 268) source code consists of 10 UI Fragments, 29 UI Components and 1,600 Lines of Code. During run time, the Component Tree (see Figure 9.16 on page 268) consists of 29 instanti-ated Components. The lessons learned from the Architecture Fundamentals applica-tion was that HUICA and Responsive Design could be used together just ﬁne. The application used Responsible Design in multiple View Compo-nents to adjust to the diﬀerent viewport sizes of various tablets.9.2.3 Insurance Suite, Außenregulierung (2015)Insurance Suite (Außenregulierung) is an insurance ﬁeld service support application, developed by innovas and msg systems in 2015. It targets the tablet class of mobile devices. Its Technology Stack is primarily based on Twitter Bootstrap, jQuery, and ComponentJS.The Insurance Suite (Außenregulierung) UI (see Figure 9.17 on page 270) source code consists of 21 UI Fragments, 85 UI Components and 20,400 Lines of Code. During run time, the Component Tree (see Figure 9.18 on page 270) consists of 65 instantiated Components.The lessons learned here was all about foreign UI integration. The re-quirement in Insurance Suite was to optically and logically integrate both multiple Rich-Client and HUICA-based UIs and multiple legacy Thin-Cli-ent and non-HUICA-based UIs into a single UI. To achieve this high goal, the approach chosen here was very unusual: an outer frame Rich-Client UI was developed with HUICA which orchestrates the diﬀerent inner sub-UIs.The inner sub-UIs are then loaded into &lt;iframe&gt; containers and communi-cate with the outer frame UI through a common Inter-Process Communication (IPC) library. For the Rich-Client-based sub-UIs this IPC library is loaded and instantiated just once on startup. For the Thin-Client-based sub-UIs this IPC library is loaded and HUICA plays well with Re-sponsive Design.Multiple HUICA-based Rich-Client and non-HUI-CA-based Thin-Client UIs can be seamlessly inte-grated.<a href="index_280.html">Next &gt;</a></p></noscript></div>
+<script type="text/javascript">
+    // viewer start
+    $('#documentViewer').FlowPaperViewer(
+            { config : {
+                PDFFile                 : 'docs/HUICA.pdf?reload=1544967413291',
+                IMGFiles                : 'docs/HUICA.pdf_{page}.jpg?reload=1544967413291',
+                HighResIMGFiles         : '',
+                JSONFile                : 'docs/HUICA.pdf_{page}.bin?reload=1544967413291',
+                JSONDataType            : 'lz',
+                ThumbIMGFiles           : 'docs/HUICA.pdf_{page}_thumb.jpg?reload=1544967413291',
+                SWFFile                 : '',
+                FontsToLoad             : ["g_font_1","g_font_2","g_font_3","g_font_4","g_font_5","g_font_6","g_font_7","g_font_8","g_font_9","g_font_10","g_font_11","g_font_12","g_font_13","g_font_14","g_font_15","g_font_16","g_font_17","g_font_18","g_font_19","g_font_20","g_font_21","g_font_22","g_font_23","g_font_24","g_font_25","g_font_26","g_font_27","g_font_28","g_font_29","g_font_30","g_font_31","g_font_32","g_font_33","g_font_34","g_font_35","g_font_36","g_font_37","g_font_38","g_font_39","g_font_40","g_font_41","g_font_42","g_font_43","g_font_44","g_font_45","g_font_46","g_font_47","g_font_48","g_font_49","g_font_50","g_font_51","g_font_52","g_font_53","g_font_54","g_font_55"],
+
+                Scale                   : 0.1,
+                ZoomTransition          : 'easeOut',
+                ZoomTime                : 0.4,
+                ZoomInterval            : 0.2,
+                FitPageOnLoad           : true,
+                FitWidthOnLoad          : false,
+                AutoAdjustPrintSize     : true,
+                PrintPaperAsBitmap      : false,
+                AutoDetectLinks         : true,
+                ImprovedAccessibility   : true,
+                FullScreenAsMaxWindow   : false,
+                ProgressiveLoading      : false,
+                MinZoomSize             : 0.1,
+                MaxZoomSize             : 10,
+                SearchMatchAll          : true,
+                InitViewMode            : 'Zine',
+                RTLMode                 : false,
+                RenderingOrder          : 'html,html',
+                StartAtPage             : 260,
+                EnableWebGL             : true,
+                PreviewMode             : '',
+                PublicationTitle        : 'Hierarchical%20User%20Interface%20Component%20Architecture%20%28HUICA%29',
+                LinkTarget              : 'New window',
+                MixedMode               : true,
+
+                UIConfig                : 'UI_Zine.xml?reload=1544967413291',
+                BrandingLogo            : '',
+                BrandingUrl             : '',
+
+                WMode                   : 'transparent',
+
+                key                     : '$ada22d4a2943a14f124',
+                TrackingNumber          : '',
+                localeDirectory         : 'locale/',
+                localeChain             : 'en_US'
+            }}
+    );
+    // viewer end
+
+    var url = window.location.href.toString();
+    if(location.length==0){
+        url = document.URL.toString();
+    }
+    if(url.indexOf("file:")>=0){
+        jQuery('#documentViewer').html("<div style='position:relative;background-color:#ffffff;width:420px;font-family:Verdana;font-size:10pt;left:22%;top:20%;padding: 10px 10px 10px 10px;border-style:solid;border-width:5px;'><img src='data:image/gif;base64,R0lGODlhEAAPAMQPAPS+GvXAIfrjnP/89vnZePrhlvS9F//+/PrfjfS/HfrgkPS+GP/9+YJiACAYAP////O3AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEAAA8ALAAAAAAQAA8AAAVQ4COOD0GQKElA0JmSg7EsxvCOCMsi9xPrkNpNwXI0WIoXA1A8QgCMVEFn1BVQS6rzGR1NtcCriJEAVnWJrgDI1gkehwD7rAsc1u28QJ5vB0IAOw%3D%3D'>&nbsp;<b>You are trying to use FlowPaper from a local directory.</b><br/><br/> Use the 'View in browser' button in the Desktop Publisher publish & preview dialog window to preview your publication or copy the contents of your publication directory to a web server and access this html file through a http:// url.</div>");
+    }
+</script>
+</body>
+</html>
